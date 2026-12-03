@@ -7,7 +7,7 @@
   import ThemeSelector from '#lib/components/ThemeSelector.svelte'
   import Tipme from '#lib/components/Tipme.svelte'
   import Modal from '#lib/components/Modal.svelte'
-  import { darkTheme, modalViewed } from '#lib/store.ts'
+  import { modalViewed } from '#lib/store.ts'
 
   let { children }: { children: Snippet } = $props()
 
@@ -25,7 +25,7 @@
 
 <Head {title} {description} {url} {imageUrl} {gtagId} />
 <Social {url} {title} />
-<main class={$darkTheme ? 'dark' : ''}>
+<main>
   <ThemeSelector {themeIcons} />
   <Tipme name="bossoq" />
   <Menu items={menuItems} />
