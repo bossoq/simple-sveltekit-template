@@ -1,16 +1,20 @@
 <script lang="ts">
-  import { Facebook, Twitter, Line } from 'svelte-share-buttons-component'
+  import { Facebook, X, Line } from 'svelte-share-buttons-component'
 
-  export let url: string
-  export let title: string
+  interface Props {
+    url: string
+    title: string
+  }
+
+  let { url, title }: Props = $props()
 </script>
 
 {#if url}
   <div
-    class="w-full fixed top-auto bottom-4 center flex gap-2 pr-4 sm:pr-0 justify-end sm:justify-center"
+    class="center fixed top-auto bottom-4 flex w-full justify-end gap-2 pr-4 sm:justify-center sm:pr-0"
   >
     <Facebook class="h-10 w-10 rounded-full" {url} quote={title} />
-    <Twitter class="h-10 w-10 rounded-full" {url} text={title} />
+    <X class="h-10 w-10 rounded-full" {url} text={title} />
     <Line class="h-10 w-10 rounded-full" {url} />
   </div>
 {/if}

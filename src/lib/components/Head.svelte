@@ -1,9 +1,13 @@
 <script lang="ts">
-  export let title: string
-  export let description: string
-  export let url: string
-  export let imageUrl: string
-  export let gtagId: string | null
+  interface Props {
+    title: string
+    description: string
+    url: string
+    imageUrl: string
+    gtagId: string | null
+  }
+
+  let { title, description, url, imageUrl, gtagId }: Props = $props()
 </script>
 
 <svelte:head>
@@ -27,13 +31,14 @@
   {#if gtagId}
     <!-- Global site tag (gtag.js) - Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id={gtagId}"></script>
-    <script>
+    <!-- eslint-disable-next-line svelte/no-at-html-tags -->
+    {@html `<script>
       window.dataLayer = window.dataLayer || []
       function gtag() {
         dataLayer.push(arguments)
       }
       gtag('js', new Date())
-      gtag('config', { gtagId })
-    </script>
+      gtag('config', ${JSON.stringify(gtagId)})
+    </script>`}
   {/if}
 </svelte:head>

@@ -1,25 +1,32 @@
 <script lang="ts">
-  import { modalViewed } from '$lib/store'
-  import { handleModalClass } from '$lib/handleModal'
+  import { modalViewed } from '#lib/store.ts'
+  import { handleModalClass } from '#lib/handleModal.ts'
+
   interface Item {
     name: string
     url: string
   }
 
-  export let items: Item[] = []
+  interface Props {
+    items?: Item[]
+  }
+
+  let { items = [] }: Props = $props()
 </script>
 
 <div
-  class="flex flex-row text-xs sm:text-base text-right fixed top-2 sm:top-auto sm:bottom-4 right-0 p-2 z-10 text-emerald-800 dark:text-emerald-200"
+  class="fixed top-2 right-0 z-10 flex flex-row p-2 text-right text-xs text-emerald-800 sm:top-auto sm:bottom-4 sm:text-base dark:text-emerald-200"
 >
-  {#each items as { name, url }}
-    <a href={url} class="select-none p-2 mr-2" target="_blank" rel="noreferrer">{name}</a>
+  {#each items as { name, url } (url)}
+    <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+    <a href={url} class="mr-2 p-2 select-none" target="_blank" rel="noreferrer">{name}</a>
   {/each}
-  <!-- svelte-ignore a11y-click-events-have-key-events -->
-  <p
-    class="bg-sky-800 dark:bg-sky-200 rounded-full w-6 h-6 sm:w-8 sm:h-8 p-2 text-white dark:text-black text-center my-1 py-1 cursor-pointer"
-    on:click={(e) => handleModalClass(e, $modalViewed)}
+  <button
+    type="button"
+    aria-label="About"
+    class="my-1 h-6 w-6 cursor-pointer rounded-full bg-sky-800 p-2 py-1 text-center leading-none text-white sm:h-8 sm:w-8 dark:bg-sky-200 dark:text-black"
+    onclick={(e) => handleModalClass(e, $modalViewed)}
   >
     ?
-  </p>
+  </button>
 </div>

@@ -1,39 +1,39 @@
 <script lang="ts">
   import { fade } from 'svelte/transition'
-  import { modalViewed } from '$lib/store'
-  import { clickOutside } from '$lib/clickOutside'
-  import { handleModalClass } from '$lib/handleModal'
+  import { modalViewed } from '#lib/store.ts'
+  import { clickOutside } from '#lib/clickOutside.ts'
+  import { handleModalClass } from '#lib/handleModal.ts'
 </script>
 
 <div
-  class="fixed z-20 inset-0 overflow-y-auto"
+  class="fixed inset-0 z-20 overflow-y-auto"
   aria-labelledby="modal-title"
   role="dialog"
   aria-modal="true"
   transition:fade
 >
   <div
-    class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0"
+    class="flex min-h-screen items-end justify-center px-4 pt-4 pb-20 text-center sm:block sm:p-0"
   >
-    <div class="fixed inset-0 bg-gray-500 bg-opacity-75" aria-hidden="true">
-      <span class="hidden sm:inline-block sm:align-middle h-1/2 sm:h-screen" aria-hidden="true"
-        >&#8203;</span
-      >
+    <div class="fixed inset-0 bg-gray-500/75" aria-hidden="true">
+      <span class="hidden h-1/2 sm:inline-block sm:h-screen sm:align-middle" aria-hidden="true">
+        &#8203;
+      </span>
       <div
-        class="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full"
-        use:clickOutside
-        on:click_outside={(e) => handleModalClass(e, $modalViewed, true)}
+        class="relative inline-block overflow-hidden rounded-lg bg-white text-left align-bottom shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-lg sm:align-middle"
+        use:clickOutside={(e: MouseEvent) => handleModalClass(e, $modalViewed, true)}
       >
-        <!-- svelte-ignore a11y-click-events-have-key-events -->
-        <p
-          class="absolute my-2 mx-3 sm:my-3 sm:mx-4 right-0 top-0 cursor-pointer text-black dark:text-white"
-          on:click={(e) => handleModalClass(e, $modalViewed)}
+        <button
+          type="button"
+          aria-label="Close"
+          class="absolute top-0 right-0 mx-3 my-2 cursor-pointer text-black sm:mx-4 sm:my-3 dark:text-white"
+          onclick={(e) => handleModalClass(e, $modalViewed)}
         >
           x
-        </p>
-        <div class="bg-white px-4 pt-2 pb-4 sm:pt-5 sm:p-6 sm:pb-4 dark:bg-slate-800">
+        </button>
+        <div class="bg-white px-4 pt-2 pb-4 sm:p-6 sm:pt-5 sm:pb-4 dark:bg-slate-800">
           <div class="sm:flex sm:items-start">
-            <div class="w-full mt-3 text-center sm:mt-0 sm:mx-4 sm:text-left dark:text-white">
+            <div class="mt-3 w-full text-center sm:mx-4 sm:mt-0 sm:text-left dark:text-white">
               <h3 class="text-base leading-6 font-medium text-gray-900 dark:text-white">
                 Simple Sveltekit Template
               </h3>
@@ -45,8 +45,23 @@
               <hr class="my-2" />
               <div class="mt-2">
                 <h3 class="text-base font-medium underline">Changelog</h3>
-                <h4 class="text-sm font-medium text-left mt-2">v1.2.0</h4>
-                <div class="flex flex-col mt-1 w-full justify-between text-left">
+                <h4 class="mt-2 text-left text-sm font-medium">v2.0.0</h4>
+                <div class="mt-1 flex w-full flex-col justify-between text-left">
+                  <p class="text-sm text-gray-500 dark:text-white">
+                    Welcome Svelte 5 &amp; SvelteKit 3
+                  </p>
+                  <div class="text-sm text-gray-500 dark:text-white">
+                    <ul class="list-disc pl-4">
+                      <li>Upgrade to SvelteKit 3, Svelte 5 (runes) and Vite 8 🚀</li>
+                      <li>Upgrade to Tailwind CSS 4 with the Vite plugin</li>
+                      <li>Migrate to ESLint 10 flat config &amp; Prettier 3</li>
+                      <li>Deploy with adapter-vercel on Node.js 26</li>
+                      <li>Add GitHub Actions CI (lint, check, build)</li>
+                    </ul>
+                  </div>
+                </div>
+                <h4 class="mt-2 text-left text-sm font-medium">v1.2.0</h4>
+                <div class="mt-1 flex w-full flex-col justify-between text-left">
                   <p class="text-sm text-gray-500 dark:text-white">Welcome SvelteKit 1.0</p>
                   <div class="text-sm text-gray-500 dark:text-white">
                     <ul class="list-disc pl-4">
@@ -54,8 +69,8 @@
                     </ul>
                   </div>
                 </div>
-                <h4 class="text-sm font-medium text-left mt-2">v1.1.0</h4>
-                <div class="flex flex-col mt-1 w-full justify-between text-left">
+                <h4 class="mt-2 text-left text-sm font-medium">v1.1.0</h4>
+                <div class="mt-1 flex w-full flex-col justify-between text-left">
                   <p class="text-sm text-gray-500 dark:text-white">Improve Code Redundancy</p>
                   <div class="text-sm text-gray-500 dark:text-white">
                     <ul class="list-disc pl-4">
@@ -63,8 +78,8 @@
                     </ul>
                   </div>
                 </div>
-                <h4 class="text-sm font-medium text-left mt-2">v1.0.0</h4>
-                <div class="flex flex-col mt-1 w-full justify-between text-left">
+                <h4 class="mt-2 text-left text-sm font-medium">v1.0.0</h4>
+                <div class="mt-1 flex w-full flex-col justify-between text-left">
                   <p class="text-sm text-gray-500 dark:text-white">Initial Released ✌🏻</p>
                   <div class="text-sm text-gray-500 dark:text-white">
                     <ul class="list-disc pl-4">
