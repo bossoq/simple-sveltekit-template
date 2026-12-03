@@ -3,7 +3,7 @@
   "description": "A simple SvelteKit template with TailwindCSS and TypeScript",
   "author": "Kittipos Wajakajornrit",
   "repository": "https://github.com/bossoq/simple-sveltekit-template",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "license": "MIT",
   "private": true,
   "type": "module",

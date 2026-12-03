@@ -3,7 +3,13 @@
   import { modalViewed } from '#lib/store.ts'
   import { clickOutside } from '#lib/clickOutside.ts'
   import { handleModalClass } from '#lib/handleModal.ts'
+
+  const handleKeydown = (e: KeyboardEvent) => {
+    if (e.key === 'Escape') handleModalClass(e, $modalViewed)
+  }
 </script>
+
+<svelte:window onkeydown={handleKeydown} />
 
 <div
   class="fixed inset-0 z-20 overflow-y-auto"
@@ -15,7 +21,7 @@
   <div
     class="flex min-h-screen items-end justify-center px-4 pt-4 pb-20 text-center sm:block sm:p-0"
   >
-    <div class="fixed inset-0 bg-gray-500/75" aria-hidden="true">
+    <div class="fixed inset-0 bg-gray-500/75">
       <span class="hidden h-1/2 sm:inline-block sm:h-screen sm:align-middle" aria-hidden="true">
         &#8203;
       </span>
@@ -34,7 +40,10 @@
         <div class="bg-white px-4 pt-2 pb-4 sm:p-6 sm:pt-5 sm:pb-4 dark:bg-slate-800">
           <div class="sm:flex sm:items-start">
             <div class="mt-3 w-full text-center sm:mx-4 sm:mt-0 sm:text-left dark:text-white">
-              <h3 class="text-base leading-6 font-medium text-gray-900 dark:text-white">
+              <h3
+                id="modal-title"
+                class="text-base leading-6 font-medium text-gray-900 dark:text-white"
+              >
                 Simple Sveltekit Template
               </h3>
               <div class="mt-2">
@@ -45,6 +54,18 @@
               <hr class="my-2" />
               <div class="mt-2">
                 <h3 class="text-base font-medium underline">Changelog</h3>
+                <h4 class="mt-2 text-left text-sm font-medium">v2.0.1</h4>
+                <div class="mt-1 flex w-full flex-col justify-between text-left">
+                  <p class="text-sm text-gray-500 dark:text-white">Bug fixes</p>
+                  <div class="text-sm text-gray-500 dark:text-white">
+                    <ul class="list-disc pl-4">
+                      <li>Remember the selected theme across reloads</li>
+                      <li>No more flash of light mode on load</li>
+                      <li>Modal is accessible to screen readers and closes with Escape</li>
+                      <li>Add Dependabot for dependency updates</li>
+                    </ul>
+                  </div>
+                </div>
                 <h4 class="mt-2 text-left text-sm font-medium">v2.0.0</h4>
                 <div class="mt-1 flex w-full flex-col justify-between text-left">
                   <p class="text-sm text-gray-500 dark:text-white">
