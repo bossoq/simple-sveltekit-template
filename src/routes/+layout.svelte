@@ -1,12 +1,15 @@
 <script lang="ts">
   import '../app.css'
-  import Head from '$lib/components/Head.svelte'
-  import Menu from '$lib/components/Menu.svelte'
-  import Social from '$lib/components/Social.svelte'
-  import ThemeSelector from '$lib/components/ThemeSelector.svelte'
-  import Tipme from '$lib/components/Tipme.svelte'
-  import Modal from '$lib/components/Modal.svelte'
-  import { darkTheme, modalViewed } from '$lib/store'
+  import type { Snippet } from 'svelte'
+  import Head from '#lib/components/Head.svelte'
+  import Menu from '#lib/components/Menu.svelte'
+  import Social from '#lib/components/Social.svelte'
+  import ThemeSelector from '#lib/components/ThemeSelector.svelte'
+  import Tipme from '#lib/components/Tipme.svelte'
+  import Modal from '#lib/components/Modal.svelte'
+  import { darkTheme, modalViewed } from '#lib/store.ts'
+
+  let { children }: { children: Snippet } = $props()
 
   const url = 'https://simplesveltekit.vercel.app'
   const title = 'Simple Sveltekit Template'
@@ -29,5 +32,5 @@
   {#if $modalViewed}
     <Modal />
   {/if}
-  <slot />
+  {@render children()}
 </main>
