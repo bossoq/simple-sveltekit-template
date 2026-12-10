@@ -328,16 +328,16 @@
   dependencies:
     "@vercel/nft" "^1.10.2"
 
-"@sveltejs/kit@^3.4.1":
-  version "3.4.1"
-  resolved "https://registry.yarnpkg.com/@sveltejs/kit/-/kit-3.4.1.tgz#0482bae67f24ba4b42fef29359b14f4cce83b0eb"
-  integrity sha512-AQwy6NVRJYPuMJdz27jehqD8o2u1wn3nyMV0+RqiZuLNSHqVkihfoHcjzI2295CUiAVJL8I1mK1bJxTWtTX1kg==
+"@sveltejs/kit@^3.5.0":
+  version "3.5.0"
+  resolved "https://registry.yarnpkg.com/@sveltejs/kit/-/kit-3.5.0.tgz#bd815c71ee9a395119830cd59195a1e7465a4271"
+  integrity sha512-vYCiOIdbBP6V6Uo3g/5Plqw8m4DI9UEezTwpR2xapDgbE8MS+aj7BOXzwL3NwfLx8AfficCxp0qb1aKyr8gaNw==
   dependencies:
     "@jridgewell/trace-mapping" "^0.3.31"
     "@rolldown/pluginutils" "^1.0.1"
     "@standard-schema/spec" "^1.1.0"
     cookie "^2.0.1"
-    devalue "^5.9.4"
+    devalue "^6.0.4"
     esm-env "^1.2.2"
     magic-string "^1.2.3"
     mrmime "^2.0.1"
@@ -757,11 +757,6 @@ detect-libc@^2.0.0, detect-libc@^2.0.3:
   version "2.1.2"
   resolved "https://registry.yarnpkg.com/detect-libc/-/detect-libc-2.1.2.tgz#689c5dcdc1900ef5583a4cb9f6d7b473742074ad"
   integrity sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==
-
-devalue@^5.9.4:
-  version "5.9.4"
-  resolved "https://registry.yarnpkg.com/devalue/-/devalue-5.9.4.tgz#f6ccb639568f50233936c8c48b92a690cfb22c34"
-  integrity sha512-sPAT4pztbu6586/hrhOnMKS17IJrvg12mXiSPSS3W5qDeN2RGgvZ0diZCm31dBbnevfVmujNO3IM2wrS4Y2Rhg==
 
 devalue@^6.0.4:
   version "6.0.4"
@@ -1567,10 +1562,10 @@ svelte-share-buttons-component@^3.0.0:
     from "^0.1.7"
     import "^0.0.6"
 
-svelte@^5.60.0:
-  version "5.60.0"
-  resolved "https://registry.yarnpkg.com/svelte/-/svelte-5.60.0.tgz#6a3de3c37e50bb1ebc74c2778a0f40ed6f1759c0"
-  integrity sha512-bDTfmx+ShVS/q+spRLZ5DEHGzdOivIMlWzapnDO/SonFmL5QhRPhs6E/RsnkIyjLYwFCctXlre0uFLFUQGoKmQ==
+svelte@^5.60.2:
+  version "5.60.2"
+  resolved "https://registry.yarnpkg.com/svelte/-/svelte-5.60.2.tgz#82e6753497fa8c24f3bb8ce58295e78418b51b80"
+  integrity sha512-AlsscDbX17QNh1MV4ZO/7a8XpjDrWTDX8Wv3QjHzFATvC7NL+z/PRvu0poBAkVZe8dvpvieGBqcJio7aopkh0A==
   dependencies:
     "@jridgewell/remapping" "^2.3.5"
     "@jridgewell/sourcemap-codec" "^1.6.0"
